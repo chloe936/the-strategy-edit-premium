@@ -17,12 +17,12 @@ export default function StrategyEditSite() {
   const [capQuery, setCapQuery] = useState("");
 
   // ---------------- Carousel ----------------
-  // Put these images inside /public with these names (or update paths)
+  // Place these files in /public/images/
   const gallery = [
-    { src: "/solana-event.png", alt: "Solana ecosystem activation" },
-    { src: "/allica-panel.png", alt: "Allica Bank panel" },
-    { src: "/allica-balloon.png", alt: "Allica Bank DOES balloon" },
-    { src: "/summit-2024.png", alt: "Cultural summit 2024" },
+    { src: "/images/solana-event.png", alt: "Solana ecosystem activation" },
+    { src: "/images/allica-panel.png", alt: "Allica Bank panel" },
+    { src: "/images/allica-balloon.png", alt: "Allica Bank DOES balloon" },
+    { src: "/images/summit-2024.png", alt: "Cultural summit 2024" },
   ];
 
   // ---------------- Capsules & Insights ----------------
@@ -152,8 +152,16 @@ export default function StrategyEditSite() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory">
             {gallery.map((g) => (
-              <div key={g.src} className="snap-start inline-block w-80 h-56 rounded-xl flex-shrink-0 overflow-hidden bg-zinc-200">
-                <img src={g.src} alt={g.alt} className="w-full h-full object-cover" />
+              <div
+                key={g.src}
+                className="snap-start inline-block w-80 h-56 rounded-xl flex-shrink-0 overflow-hidden bg-zinc-200"
+              >
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
               </div>
             ))}
           </div>
@@ -217,7 +225,7 @@ export default function StrategyEditSite() {
             </div>
           </div>
 
-          {/* Panels with the relevant details */}
+          {/* Panels */}
           <div className="max-w-4xl mx-auto space-y-8">
             {wedge === "research" && (
               <div className="rounded-3xl border border-[#e7e1d8] bg-[#fffdf8] p-8 md:p-10 shadow-sm">
